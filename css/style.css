@@ -1494,6 +1494,7 @@ html.js-hero-canvas .hero::before {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 桌面多列，手机自动单列 */
   gap: 1.25rem;
+  align-items: start; /* 卡片各按内容高度，避免短卡被拉出大片空白 */
 }
 
 /* 项目卡：基础样式由 .card 提供 */
@@ -1532,6 +1533,29 @@ html.js-hero-canvas .hero::before {
   font-size: 0.88rem;
   color: var(--color-accent-strong);
   font-weight: 600;
+}
+
+/* 项目卡外链（仅 Pick For Me 使用）：文字下划线随 hover 出现，箭头轻微前移 */
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-accent-strong);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+.project-card__link:hover {
+  border-bottom-color: currentColor;
+  gap: 0.6rem;
+}
+
+.project-card__link span {
+  font-size: 1em;
 }
 
 /* 轮21：原「观点随笔 Thoughts」板块（含 .thoughts / .thoughts__text / .thoughts__text + .thoughts__text
