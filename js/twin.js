@@ -72,24 +72,16 @@
     streamEl.scrollTop = streamEl.scrollHeight;
   }
 
-  // 头像用页面里的 <symbol> 复用，描边走 currentColor，深浅色都跟主题
+  // 头像用裁好的圆形图，圆外透明；尺寸由 CSS 控制，这里锁住宽高防抖动
   function addAvatar(msg) {
-    if (!document.createElementNS) {
-      return;
-    }
-    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("class", "msg__avatar");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
-    use.setAttribute("href", "#twin-avatar");
-    try {
-      use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#twin-avatar");
-    } catch (e) {
-      /* 已有 href，旧浏览器不受影响 */
-    }
-    svg.appendChild(use);
-    msg.appendChild(svg);
+    var img = document.createElement("img");
+    img.className = "msg__avatar";
+    img.src = "assets/twin/avatar-256.png";
+    img.alt = "";
+    img.width = 38;
+    img.height = 38;
+    img.setAttribute("aria-hidden", "true");
+    msg.appendChild(img);
   }
 
   function addBubble(who, text) {

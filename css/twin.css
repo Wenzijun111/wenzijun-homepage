@@ -5,14 +5,7 @@
    颜色全部走既有 CSS 变量，深色 / 亮色主题自动跟随。
    ============================================================ */
 
-/* ---------- 数字分身头像：六边形 + 中心节点，贴在 AI 气泡左侧 ---------- */
-.twin-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
+/* ---------- 数字分身头像：圆形人像，贴在 AI 气泡左侧 ---------- */
 .chat__stream .msg--ai {
   position: relative;
   margin-left: 3.15rem;
@@ -24,27 +17,25 @@
   top: 0;
   width: 2.4rem;
   height: 2.4rem;
-  padding: 0.2rem;
-  box-sizing: border-box;
-  color: var(--color-accent);
-  background: var(--color-surface);
-  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border));
-  border-radius: 0.6rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.28);
 }
 
 @media (max-width: 480px) {
   .chat__stream .msg--ai {
-    margin-left: 2.5rem;
+    margin-left: 2.6rem;
   }
 
   .msg__avatar {
-    left: -2.5rem;
-    width: 1.9rem;
-    height: 1.9rem;
+    left: -2.6rem;
+    width: 2rem;
+    height: 2rem;
   }
 
   .chat__stream .msg {
-    max-width: 74%;
+    max-width: 78%;
   }
 }
 
