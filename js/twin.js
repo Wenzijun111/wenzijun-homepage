@@ -72,6 +72,26 @@
     streamEl.scrollTop = streamEl.scrollHeight;
   }
 
+  // 头像用页面里的 <symbol> 复用，描边走 currentColor，深浅色都跟主题
+  function addAvatar(msg) {
+    if (!document.createElementNS) {
+      return;
+    }
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "msg__avatar");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#twin-avatar");
+    try {
+      use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#twin-avatar");
+    } catch (e) {
+      /* 已有 href，旧浏览器不受影响 */
+    }
+    svg.appendChild(use);
+    msg.appendChild(svg);
+  }
+
   function addBubble(who, text) {
     var msg = document.createElement("div");
     msg.className = "msg " + (who === "user" ? "msg--user" : "msg--ai");
@@ -79,6 +99,9 @@
     body.className = "msg__text";
     body.textContent = text || "";
     msg.appendChild(body);
+    if (who !== "user") {
+      addAvatar(msg);
+    }
     streamEl.appendChild(msg);
     scrollToBottom();
     return msg;
@@ -97,6 +120,7 @@
     }
     msg.appendChild(label);
     msg.appendChild(dots);
+    addAvatar(msg);
     streamEl.appendChild(msg);
     scrollToBottom();
     return msg;
@@ -109,6 +133,7 @@
     var body = document.createElement("span");
     body.className = "msg__text";
     msg.appendChild(body);
+    addAvatar(msg);
     var caret = document.createElement("span");
     caret.className = "msg__caret";
     caret.setAttribute("aria-hidden", "true");
@@ -121,7 +146,11 @@
   function addError(text) {
     var msg = document.createElement("div");
     msg.className = "msg msg--ai msg--error";
-    msg.textContent = text;
+    var body = document.createElement("span");
+    body.className = "msg__text";
+    body.textContent = text;
+    msg.appendChild(body);
+    addAvatar(msg);
     streamEl.appendChild(msg);
     scrollToBottom();
   }
@@ -573,6 +602,12 @@
   }
 
   /* ---------- 启动 ---------- */
+
+  // 说明行里的模型名跟着配置走，换模型只改 twin-config.js 一处
+  var modelNameEl = document.getElementById("chatModelName");
+  if (modelNameEl && cfg.modelLabel) {
+    modelNameEl.textContent = cfg.modelLabel;
+  }
 
   function greet(force) {
     if (state.greeted && !force) {
